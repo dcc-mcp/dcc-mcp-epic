@@ -7,7 +7,7 @@ description: >-
   Epic login, CAPTCHA, 2FA, purchase, or license confirmation; use the official
   provider boundary and dcc-cua only as a bounded fallback.
 license: MIT
-compatibility: "Python 3.7+; dcc-mcp-core 0.17+; dcc-mcp-epic 0.2+"
+compatibility: "Python 3.9+; dcc-mcp-core 0.17+; dcc-mcp-epic 0.2+"
 allowed-tools: [Bash, Read, Write, Edit]
 metadata:
   dcc-mcp:

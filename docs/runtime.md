@@ -1,14 +1,16 @@
 # Runtime deployment
 
-## Selection order
+## Runtime recommendation
 
-1. Use an explicitly configured shared `dcc-mcp-runtime` bundle when present.
-2. Otherwise reuse the installed DCC-MCP sidecar/gateway and a compatible
-   Python environment.
-3. If neither exists, install the signed PyOxidizer runtime bundle.
+`dcc-mcp-epic-cli runtime-doctor` looks for `dcc-mcp-server`,
+`dcc-mcp-runtime`, and `pyoxidizer` on PATH. It runs the first two discovered
+executables with `--version`, each with a five-second timeout, and reports
+Python and MCP SDK availability without changing PATH or starting a DCC host.
 
-`dcc-mcp-epic-cli runtime-doctor` reports the selected recommendation. The
-report is read-only and does not launch processes or change PATH.
+It recommends sidecar reuse when `dcc-mcp-server` is found and the MCP SDK is
+importable; otherwise it recommends the shared PyOxidizer runtime. The
+recommendation does not verify that either runtime is installed, compatible,
+signed, or ready.
 
 The installed Rust `dcc-mcp-server translate` command can bridge this adapter's
 stdio MCP server to Streamable HTTP. This reuses the DCC-MCP gateway boundary;

@@ -6,7 +6,7 @@ description: >-
   checks and launch preparation; it never launches a process or falls back to
   generic UI automation.
 license: MIT
-compatibility: "Python 3.7+; dcc-mcp-core 0.17+; dcc-mcp-epic 0.2+"
+compatibility: "Python 3.9+; dcc-mcp-core 0.17+; dcc-mcp-epic 0.2+"
 allowed-tools: [Bash, Read, Write, Edit]
 metadata:
   dcc-mcp:
