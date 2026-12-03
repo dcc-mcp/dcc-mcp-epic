@@ -5,10 +5,11 @@
 `dcc-mcp-epic-cli runtime-doctor` looks for `dcc-mcp-server`,
 `dcc-mcp-runtime`, and `pyoxidizer` on PATH. It runs the first two discovered
 executables with `--version`, each with a five-second timeout, and reports
-Python and MCP SDK availability without changing PATH or starting a DCC host.
+Python and MCP module discovery without changing PATH or starting a DCC host.
 
-It recommends sidecar reuse when `dcc-mcp-server` is found and the MCP SDK is
-importable; otherwise it recommends the shared PyOxidizer runtime. The
+It recommends sidecar reuse when `dcc-mcp-server` is found and the `mcp`
+module is locatable by the Python interpreter running the doctor; otherwise it recommends the shared PyOxidizer
+runtime. The check uses `find_spec("mcp")` and does not import the SDK. The
 recommendation does not verify that either runtime is installed, compatible,
 signed, or ready.
 

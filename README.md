@@ -103,8 +103,9 @@ Re-run the generator after changing the catalog.
   `fab.free_assets_sync.request` for a single provider job. `launcher.action`
   remains a bounded dcc-cua fallback for custom-rendered UI only.
 - Runtime recommendation: `runtime-doctor` suggests sidecar reuse when it finds
-  `dcc-mcp-server` and the MCP SDK; otherwise it suggests the shared
-  PyOxidizer runtime. It does not verify runtime readiness or compatibility.
+  `dcc-mcp-server` and can locate the `mcp` module without importing it;
+  otherwise it suggests the shared PyOxidizer runtime. It does not verify
+  runtime readiness or compatibility.
   Unreal's embedded Python is not reused.
 
 ## Bundled agent skills
