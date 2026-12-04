@@ -108,6 +108,52 @@ Re-run the generator after changing the catalog.
   runtime readiness or compatibility.
   Unreal's embedded Python is not reused.
 
+## Install and enable
+
+`dccmcp` is the primary control path for shell-capable agents. The legacy
+`dcc-mcp-cli` command remains a compatibility entry point. Both connect to
+the shared DCC-MCP server; they do not replace the standalone adapter commands
+shown below.
+
+If `dccmcp` is missing, install the official release from the
+`dcc-mcp/dcc-mcp-cli` repository. Download the installer, review it, and only
+then run it. Agents must ask the user before installing or updating anything.
+
+```bash
+# Linux and macOS
+curl -fL https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-cli/main/scripts/install-cli.sh -o install-cli.sh
+cat install-cli.sh
+sh ./install-cli.sh
+```
+
+```powershell
+# Windows PowerShell
+Invoke-WebRequest https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-cli/main/scripts/install-cli.ps1 -OutFile .\install-cli.ps1
+Get-Content -Raw .\install-cli.ps1
+& .\install-cli.ps1
+```
+
+The installer puts `dccmcp` on `PATH` and creates the `dcc-mcp-cli`
+compatibility alias. Keep it current with `dccmcp update`, or use
+`dccmcp update check` and `dccmcp update apply` explicitly.
+
+Install the adapter and load its bundled skills through the CLI:
+
+```bash
+dccmcp marketplace inspect dcc-mcp-epic
+dccmcp marketplace install dcc-mcp-epic --dcc unreal
+dccmcp load-skill epic-fab --dcc-type unreal
+dccmcp load-skill epic-unreal --dcc-type unreal
+dccmcp list
+```
+
+Use `--dcc epic` for host-agnostic Epic Launcher or Fab workflows. The adapter
+and its bundled skills require `dcc-mcp-core` 0.22.2 or newer when managed
+through the CLI. This standalone adapter does not import `dcc-mcp-core` at
+runtime: its own FastMCP server, typed CLI, and `epic.hook.v1` worker depend
+only on `psutil`. The direct `dcc-mcp-epic` and `dcc-mcp-epic-cli` entry points
+remain available for local development and standalone use.
+
 ## Bundled agent skills
 
 The adapter now ships two discoverable, progressive-loading skills under
@@ -120,8 +166,8 @@ The adapter now ships two discoverable, progressive-loading skills under
   read-only Unreal Editor launch plan.
 
 Their `SKILL.md`, `tools.yaml`, scripts, and OpenAI interface metadata are
-included in wheels and source distributions. Use `dcc-mcp-cli search` and
-`dcc-mcp-cli load-skill` to discover/load them when `dcc-mcp-core` is installed;
+included in wheels and source distributions. Use `dccmcp search` and
+`dccmcp load-skill` to discover/load them when `dcc-mcp-core` is installed;
 the direct `dcc-mcp-epic` FastMCP tools remain available independently. Fab
 mutation tools default to `execute=false` and preserve the official-provider,
 human-authentication boundary.
