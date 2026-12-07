@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.2.3](https://github.com/dcc-mcp/dcc-mcp-epic/compare/v0.2.2...v0.2.3) (2026-12-07)
+
+
+### Documentation
+
+* clarify Epic runtime recommendations ([2ca48b9](https://github.com/dcc-mcp/dcc-mcp-epic/commit/2ca48b9d77224fdf8014bccce6b68d98df384142))
+* clarify Epic SDK discovery ([8be3b51](https://github.com/dcc-mcp/dcc-mcp-epic/commit/8be3b512ced63f83ce1380ff398ffbc16100c393))
+* refresh the generated DCC-MCP host matrix pointer ([0a8374a](https://github.com/dcc-mcp/dcc-mcp-epic/commit/0a8374aae1de3ff6304407eb66d3490d6e5dcdd6))
+* refresh the generated DCC-MCP host matrix pointer ([11fc22f](https://github.com/dcc-mcp/dcc-mcp-epic/commit/11fc22fc87f02ccb946a672a7e88b866ae348092))
+* refresh the generated DCC-MCP host matrix pointer ([#11](https://github.com/dcc-mcp/dcc-mcp-epic/issues/11)) ([5133041](https://github.com/dcc-mcp/dcc-mcp-epic/commit/51330417a1ad0d2eeafae740830e4a9232ed9c15))
+
 ## [0.2.2](https://github.com/dcc-mcp/dcc-mcp-epic/compare/v0.2.1...v0.2.2) (2026-10-16)
 
 
