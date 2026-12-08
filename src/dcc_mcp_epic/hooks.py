@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import subprocess
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -284,6 +285,18 @@ def invoke_hook(
             {"hook": spec.name, "payload": payload, "side_effects_performed": False},
         )
     request = {"protocol": HOOK_PROTOCOL, "operation": operation, "payload": payload}
+    # A hook may be launched with ``python -m <package>...``.  When running
+    # from a source checkout the package is importable in this process (the
+    # test runner adds ``src`` to sys.path) but not in the fresh child.  Give
+    # the child this module's parent directory on PYTHONPATH so such hooks can
+    # import the package without requiring an editable install.  Installed
+    # wheels are unaffected: the directory is simply the site-packages path.
+    child_env = os.environ.copy()
+    package_root = str(Path(__file__).resolve().parent.parent)
+    existing_pythonpath = child_env.get("PYTHONPATH", "")
+    paths = [path for path in existing_pythonpath.split(os.pathsep) if path]
+    paths.append(package_root)
+    child_env["PYTHONPATH"] = os.pathsep.join(paths)
     try:
         completed = subprocess.run(
             [*spec.command, "--protocol", HOOK_PROTOCOL, "--operation", operation],
@@ -293,6 +306,7 @@ def invoke_hook(
             timeout=spec.timeout_seconds,
             check=False,
             shell=False,
+            env=child_env,
         )
     except (OSError, subprocess.SubprocessError) as exc:
         return OperationResult(
