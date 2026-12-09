@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 import subprocess
+import sysconfig
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any, Dict, Optional, Tuple, Union
@@ -157,6 +158,26 @@ def _sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+def _runs_from_site_packages(package_root: str) -> bool:
+    """Return whether this module is loaded from an installed package.
+
+    ``sysconfig`` site paths are authoritative for the current interpreter and
+    avoid depending on a directory literally named ``site-packages`` (some
+    distributions use ``dist-packages``).  A source checkout is not under any
+    of them, which is the only case that needs the PYTHONPATH bootstrap.
+    """
+    root = Path(package_root).resolve()
+    try:
+        site_paths = [
+            Path(path).resolve()
+            for path in sysconfig.get_paths().values()
+            if isinstance(path, str) and path
+        ]
+    except (KeyError, OSError, ValueError):  # pragma: no cover - defensive
+        return False
+    return any(root == site or site in root.parents for site in site_paths)
+
+
 def load_hook_manifest(path: Union[str, Path]) -> HookSpec:
     manifest_path = Path(path).expanduser().resolve()
     data = json.loads(manifest_path.read_text(encoding="utf-8-sig"))
@@ -285,18 +306,27 @@ def invoke_hook(
             {"hook": spec.name, "payload": payload, "side_effects_performed": False},
         )
     request = {"protocol": HOOK_PROTOCOL, "operation": operation, "payload": payload}
-    # A hook may be launched with ``python -m <package>...``.  When running
-    # from a source checkout the package is importable in this process (the
-    # test runner adds ``src`` to sys.path) but not in the fresh child.  Give
-    # the child this module's parent directory on PYTHONPATH so such hooks can
-    # import the package without requiring an editable install.  Installed
-    # wheels are unaffected: the directory is simply the site-packages path.
+    # A source-checkout hook launched with ``python -m dcc_mcp_epic...`` is
+    # importable here (the test runner adds ``src``) but not in the fresh child.
+    # Only in that case add this module's parent directory to the child's
+    # PYTHONPATH so the package can be imported without an editable install.
+    # An installed wheel is already importable from its own environment, so
+    # leave the child's path alone and never export this interpreter's
+    # site-packages (the hook may use a different interpreter/venv).
     child_env = os.environ.copy()
     package_root = str(Path(__file__).resolve().parent.parent)
-    existing_pythonpath = child_env.get("PYTHONPATH", "")
-    paths = [path for path in existing_pythonpath.split(os.pathsep) if path]
-    paths.append(package_root)
-    child_env["PYTHONPATH"] = os.pathsep.join(paths)
+    if not _runs_from_site_packages(package_root):
+        inherited = child_env.get("PYTHONPATH")
+        # Keep inherited entries verbatim, including empty segments: a
+        # trailing separator is how a script hook imports from the working
+        # directory.  Only the filtering of empty entries is removed; the
+        # path-separator behaviour is otherwise unchanged.
+        if inherited:
+            paths = inherited.split(os.pathsep)
+            paths.append(package_root)
+            child_env["PYTHONPATH"] = os.pathsep.join(paths)
+        else:
+            child_env["PYTHONPATH"] = package_root
     try:
         completed = subprocess.run(
             [*spec.command, "--protocol", HOOK_PROTOCOL, "--operation", operation],
