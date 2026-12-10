@@ -158,21 +158,31 @@ def _sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+# Only genuine package-import locations count as an installed distribution.
+# Other sysconfig scheme paths are not import locations: notably ``data`` is
+# the interpreter prefix, so a source checkout under it (e.g.
+# ``<prefix>/src/project``) must still be treated as a source checkout.
+_PACKAGE_INSTALL_PATH_KEYS = ("purelib", "platlib")
+
+
 def _runs_from_site_packages(package_root: str) -> bool:
     """Return whether this module is loaded from an installed package.
 
-    ``sysconfig`` site paths are authoritative for the current interpreter and
-    avoid depending on a directory literally named ``site-packages`` (some
-    distributions use ``dist-packages``).  A source checkout is not under any
-    of them, which is the only case that needs the PYTHONPATH bootstrap.
+    Only the ``purelib`` / ``platlib`` scheme paths (the directories an
+    installer places packages into) count.  Including every ``sysconfig``
+    path would misclassify a source checkout under the interpreter prefix
+    (the ``data`` path) as a wheel install and skip the PYTHONPATH bootstrap.
+    Using the scheme keys also avoids depending on a directory literally
+    named ``site-packages`` (some distributions use ``dist-packages``).
     """
     root = Path(package_root).resolve()
     try:
-        site_paths = [
-            Path(path).resolve()
-            for path in sysconfig.get_paths().values()
-            if isinstance(path, str) and path
-        ]
+        paths = sysconfig.get_paths()
+        site_paths = []
+        for key in _PACKAGE_INSTALL_PATH_KEYS:
+            path = paths.get(key)
+            if isinstance(path, str) and path:
+                site_paths.append(Path(path).resolve())
     except (KeyError, OSError, ValueError):  # pragma: no cover - defensive
         return False
     return any(root == site or site in root.parents for site in site_paths)

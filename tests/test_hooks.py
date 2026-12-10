@@ -2,6 +2,7 @@ import hashlib
 import json
 import os
 import sys
+import sysconfig
 from pathlib import Path
 
 import pytest
@@ -129,6 +130,76 @@ def _invoke_hook(spec, tmp_path):
         confirmed=True,
         dry_run=False,
     )
+
+
+def test_source_checkout_under_interpreter_prefix_is_not_treated_as_wheel(
+    tmp_path, monkeypatch
+):
+    """A checkout under the ``data`` path (interpreter prefix) must still get
+    the PYTHONPATH bootstrap.  Only real install dirs (purelib/platlib) count;
+    ``data``, ``scripts``, and ``include`` must be excluded."""
+    prefix = tmp_path / "prefix"
+    src_root = prefix / "src"
+    pkg = src_root / "dcc_mcp_epic_probe"
+    pkg.mkdir(parents=True)
+    (pkg / "__main__.py").write_text(
+        "import json; print(json.dumps({'imported': 'probe'}))", encoding="utf-8"
+    )
+    # The interpreter's sysconfig paths, with 'data' equal to the prefix that
+    # contains our source checkout.  The old implementation treated every
+    # value as a site path and falsely reported a wheel install.
+    scheme = {
+        "data": str(prefix),
+        "scripts": str(prefix / "Scripts"),
+        "include": str(prefix / "Include"),
+        "purelib": str(prefix / "Lib" / "site-packages"),
+        "platlib": str(prefix / "Lib" / "site-packages"),
+        "stdlib": str(prefix / "Lib"),
+    }
+    monkeypatch.setattr(sysconfig, "get_paths", lambda: dict(scheme))
+    monkeypatch.setattr(
+        hooks_module, "__file__", str(src_root / "dcc_mcp_epic" / "hooks.py")
+    )
+    # An inherited entry that cannot satisfy the import; bootstrap must add src.
+    monkeypatch.setenv("PYTHONPATH", str(tmp_path / "unrelated"))
+
+    spec = _write_hook_spec(
+        tmp_path,
+        "prefix-checkout-hook",
+        [sys.executable, "-S", "-m", "dcc_mcp_epic_probe"],
+        _executable_digest(),
+    )
+    result = _invoke_hook(spec, tmp_path)
+
+    assert result.state is CapabilityState.AVAILABLE
+    assert result.details["response"]["imported"] == "probe"
+
+
+def test_runs_from_site_packages_ignores_non_import_scheme_paths(tmp_path, monkeypatch):
+    """Direct contract: a root under data/scripts/include is a source checkout;
+    a root under purelib/platlib is an install.  ``data`` may equal the prefix."""
+    prefix = tmp_path / "prefix"
+    scheme = {
+        "data": str(prefix),
+        "scripts": str(prefix / "Scripts"),
+        "include": str(prefix / "Include"),
+        "platinclude": str(prefix / "Include"),
+        "purelib": str(prefix / "Lib" / "site-packages"),
+        "platlib": str(prefix / "Lib" / "site-packages"),
+        "stdlib": str(prefix / "Lib"),
+        "platstdlib": str(prefix / "Lib"),
+    }
+    monkeypatch.setattr(sysconfig, "get_paths", lambda: dict(scheme))
+
+    # Source checkout just below the prefix (not in any import directory).
+    checkout = prefix / "src" / "dcc_mcp_epic"
+    assert hooks_module._runs_from_site_packages(str(checkout)) is False
+    # The prefix itself is the data path - still not an install location.
+    assert hooks_module._runs_from_site_packages(str(prefix)) is False
+
+    # An actual installed package under purelib/platlib is a wheel install.
+    installed = prefix / "Lib" / "site-packages" / "dcc_mcp_epic"
+    assert hooks_module._runs_from_site_packages(str(installed)) is True
 
 
 def test_python_module_hook_imports_package_from_source_checkout(
