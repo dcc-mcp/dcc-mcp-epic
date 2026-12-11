@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.4](https://github.com/dcc-mcp/dcc-mcp-epic/compare/v0.2.3...v0.2.4) (2026-12-10)
+
+
+### Bug Fixes
+
+* make module hooks importable from a source checkout ([#14](https://github.com/dcc-mcp/dcc-mcp-epic/issues/14)) ([2c47e53](https://github.com/dcc-mcp/dcc-mcp-epic/commit/2c47e53103c4bce2492dc1ab7223d8502cb92c28))
+
 ## [0.2.3](https://github.com/dcc-mcp/dcc-mcp-epic/compare/v0.2.2...v0.2.3) (2026-12-07)
 
 
