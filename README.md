@@ -1,10 +1,10 @@
 # DCC Buddy for Epic Games Launcher
 
 <picture>
-  <source media="(max-width: 540px) and (prefers-color-scheme: dark)" srcset="docs/assets/dcc-buddy-epic-icon-dark.svg" width="32" height="32">
-  <source media="(max-width: 540px)" srcset="docs/assets/dcc-buddy-epic-icon.svg" width="32" height="32">
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dcc-buddy-epic-dark.svg">
-  <img src="docs/assets/dcc-buddy-epic.svg" alt="DCC Buddy for Epic Games Launcher" width="600">
+  <source media="(max-width: 540px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dcc-mcp/artwork/93d5f7b55ddb6877c1e3857d3e64252e6b17d667/studio/adapters/epic/icon-dark.svg" width="32" height="32">
+  <source media="(max-width: 540px)" srcset="https://raw.githubusercontent.com/dcc-mcp/artwork/93d5f7b55ddb6877c1e3857d3e64252e6b17d667/studio/adapters/epic/icon-light.svg" width="32" height="32">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dcc-mcp/artwork/93d5f7b55ddb6877c1e3857d3e64252e6b17d667/studio/adapters/epic/lockup-dark.svg">
+  <img src="https://raw.githubusercontent.com/dcc-mcp/artwork/93d5f7b55ddb6877c1e3857d3e64252e6b17d667/studio/adapters/epic/lockup-light.svg" alt="DCC Buddy for Epic Games Launcher" width="600">
 </picture>
 
 Local-first, typed Epic Games Launcher / Fab / Unreal project adapter for
@@ -119,8 +119,8 @@ Re-run the generator after changing the catalog.
 
 <p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dcc-buddy-epic-icon-dark.svg">
-    <img src="docs/assets/dcc-buddy-epic-icon.svg" width="32" height="32" alt="" align="middle">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dcc-mcp/artwork/93d5f7b55ddb6877c1e3857d3e64252e6b17d667/studio/adapters/epic/icon-dark.svg">
+    <img src="https://raw.githubusercontent.com/dcc-mcp/artwork/93d5f7b55ddb6877c1e3857d3e64252e6b17d667/studio/adapters/epic/icon-light.svg" width="32" height="32" alt="" align="middle">
   </picture>
   Use <code>dcc-mcp-epic-cli</code> for diagnostics. The optional MCP extra provides a separate stdio service.
 </p>

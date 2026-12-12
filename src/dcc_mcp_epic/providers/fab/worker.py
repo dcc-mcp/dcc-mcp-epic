@@ -703,7 +703,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     import argparse
 
     parser = argparse.ArgumentParser(
-        description="DCC Buddy for Epic Games Launcher — run the Fab hook worker."
+        description="DCC Buddy for Epic Games Launcher - run the Fab hook worker."
     )
     parser.add_argument("--protocol", default=HOOK_PROTOCOL)
     parser.add_argument("--operation", default=None)

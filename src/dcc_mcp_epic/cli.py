@@ -27,7 +27,7 @@ def _dump(value: object) -> None:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="DCC Buddy for Epic Games Launcher — launcher and Fab diagnostics."
+        description="DCC Buddy for Epic Games Launcher - launcher and Fab diagnostics."
     )
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("capabilities")
