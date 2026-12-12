@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "dcc-mcp-epic"
 version = "0.2.4"
-description = "Typed local-first Epic Games Launcher, Fab, and Unreal project adapter for DCC-MCP"
+description = "DCC Buddy for Epic Games Launcher — Local launcher and Fab discovery, diagnostics and Unreal project tools"
 readme = "README.md"
 requires-python = ">=3.9"
 license = "MIT"
@@ -41,6 +41,9 @@ dev = [
 dcc-mcp-epic = "dcc_mcp_epic.server:main"
 dcc-mcp-epic-cli = "dcc_mcp_epic.cli:main"
 dcc-mcp-epic-fab-worker = "dcc_mcp_epic.providers.fab.worker:main"
+
+[tool.setuptools.data-files]
+"share/dcc-mcp-epic/artwork" = ["docs/assets/dcc-buddy-epic*.svg", "docs/assets/dcc-buddy.source.json"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
