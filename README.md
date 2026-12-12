@@ -1,4 +1,11 @@
-# dcc-mcp-epic
+# DCC Buddy for Epic Games Launcher
+
+<picture>
+  <source media="(max-width: 540px) and (prefers-color-scheme: dark)" srcset="docs/assets/dcc-buddy-epic-icon-dark.svg" width="32" height="32">
+  <source media="(max-width: 540px)" srcset="docs/assets/dcc-buddy-epic-icon.svg" width="32" height="32">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dcc-buddy-epic-dark.svg">
+  <img src="docs/assets/dcc-buddy-epic.svg" alt="DCC Buddy for Epic Games Launcher" width="600">
+</picture>
 
 Local-first, typed Epic Games Launcher / Fab / Unreal project adapter for
 DCC-MCP. It follows the LiquiGen adapter pattern: exact runtime binding,
@@ -110,6 +117,14 @@ Re-run the generator after changing the catalog.
 
 ## Install and enable
 
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dcc-buddy-epic-icon-dark.svg">
+    <img src="docs/assets/dcc-buddy-epic-icon.svg" width="32" height="32" alt="" align="middle">
+  </picture>
+  Use <code>dcc-mcp-epic-cli</code> for diagnostics. The optional MCP extra provides a separate stdio service.
+</p>
+
 `dccmcp` is the primary control path for shell-capable agents. The legacy
 `dcc-mcp-cli` command remains a compatibility entry point. Both connect to
 the shared DCC-MCP server; they do not replace the standalone adapter commands
@@ -220,7 +235,7 @@ uv run dcc-mcp-epic-cli engine-verify
 uv run dcc-mcp-epic-cli fab-library
 uv run dcc-mcp-epic-cli fab-library-sources `
   --search-root C:\ProgramData\Epic `
-  --search-root C:\Users\hallong\Downloads\Video `
+  --search-root "$HOME\Downloads\Video" `
   --search-root F:\UE\EpicGamesLauncher
 uv run dcc-mcp-epic-cli fab-download-status <asset-id> `
   --database F:\UE\EpicGamesLauncher\VaultCache\FabLibrary\listings_v1.db `

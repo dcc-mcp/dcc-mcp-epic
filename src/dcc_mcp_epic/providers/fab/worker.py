@@ -702,7 +702,9 @@ def manifest(
 def main(argv: Optional[Sequence[str]] = None) -> int:
     import argparse
 
-    parser = argparse.ArgumentParser(description="Run the dcc-mcp-epic Fab hook worker")
+    parser = argparse.ArgumentParser(
+        description="DCC Buddy for Epic Games Launcher — run the Fab hook worker."
+    )
     parser.add_argument("--protocol", default=HOOK_PROTOCOL)
     parser.add_argument("--operation", default=None)
     args = parser.parse_args(argv)

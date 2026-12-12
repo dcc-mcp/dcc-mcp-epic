@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "source": "dcc-mcp/artwork",
+  "revision": "93d5f7b55ddb6877c1e3857d3e64252e6b17d667",
+  "parent": "0.2.0-rc.1",
+  "host": "epic",
+  "product": "DCC Buddy for Epic Games Launcher",
+  "manifest": "studio/adapters/manifest.json",
+  "manifestSha256": "29e3a18cd433cdf2c53e8a2fc39cbd134d61b2cbda1989c59490e35a804f4e74",
+  "status": "candidate",
+  "signoff": "pending",
+  "usage": {
+    "readmes": [
+      "README.md"
+    ],
+    "installation": "README.md",
+    "wheel": "share/dcc-mcp-epic/artwork",
+    "colors": "unchanged",
+    "minimumWidth": {
+      "lockup": 480,
+      "icon": 16
+    }
+  },
+  "files": [
+    {
+      "source": "studio/adapters/epic/lockup-light.svg",
+      "path": "docs/assets/dcc-buddy-epic.svg",
+      "sha256": "83bb1431a48b3f49dd9918b163384d6883586450654b4bbcab283cf958abbfa8"
+    },
+    {
+      "source": "studio/adapters/epic/lockup-dark.svg",
+      "path": "docs/assets/dcc-buddy-epic-dark.svg",
+      "sha256": "f8fa54c86b992383ad7f8859be831a446caeedb6bd9abf7f432c45b94faf890b"
+    },
+    {
+      "source": "studio/adapters/epic/icon-light.svg",
+      "path": "docs/assets/dcc-buddy-epic-icon.svg",
+      "sha256": "56ad8ca7240340f0dfb0ef7bc47a8194b2dce0a4b75b5c5992e1924d3dd32b12"
+    },
+    {
+      "source": "studio/adapters/epic/icon-dark.svg",
+      "path": "docs/assets/dcc-buddy-epic-icon-dark.svg",
+      "sha256": "219e0b35836c536d402368dc970c3a2537678b88717b65f5e2214d517cec2373"
+    }
+  ]
+}
