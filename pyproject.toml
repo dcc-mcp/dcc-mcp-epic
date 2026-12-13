@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "dcc-mcp-epic"
-version = "0.2.4"
+version = "0.2.5"
 description = "DCC Buddy for Epic Games Launcher — Local launcher and Fab discovery, diagnostics and Unreal project tools"
 readme = "README.md"
 requires-python = ">=3.9"

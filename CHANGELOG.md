@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.2.5](https://github.com/dcc-mcp/dcc-mcp-epic/compare/v0.2.4...v0.2.5) (2026-12-13)
+
+
+### Features
+
+* refresh DCC Buddy branding for Epic Games Launcher ([df29b5d](https://github.com/dcc-mcp/dcc-mcp-epic/commit/df29b5d4c7502af0da88961290b5336f5dca498f))
+* refresh DCC Buddy branding for Epic Games Launcher ([37a1ec4](https://github.com/dcc-mcp/dcc-mcp-epic/commit/37a1ec4a50b4535c7ad8a95148bc4ba2e047116c))
+
+
+### Bug Fixes
+
+* keep command help portable and package art visible ([5efee62](https://github.com/dcc-mcp/dcc-mcp-epic/commit/5efee620b25b72afebb2c18b6dadb0fa02841fda))
+
+
+### Documentation
+
+* regenerate the DCC Buddy host matrix pointer ([0868093](https://github.com/dcc-mcp/dcc-mcp-epic/commit/086809379df6f52a941b6bfafacc71bd89691507))
+* regenerate the DCC Buddy host matrix pointer ([703602f](https://github.com/dcc-mcp/dcc-mcp-epic/commit/703602fa6472a8ba6ae452ce91899dd10ca91e61))
+
 ## [0.2.4](https://github.com/dcc-mcp/dcc-mcp-epic/compare/v0.2.3...v0.2.4) (2026-12-10)
 
 
