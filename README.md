@@ -19,7 +19,7 @@ no generic UI automation fallback.
 **dcc-mcp-epic** — Epic Games Launcher, Fab and Unreal adapter for DCC Buddy — inspect
 engines, verify projects and search local asset libraries; engine install is plan-only.
 
-It is one of **49 host adapters** in the DCC Buddy catalog. Every adapter speaks the
+It is one of **51 host adapters** in the DCC Buddy catalog. Every adapter speaks the
 same MCP protocol and builds on the same core runtime contract; each one exposes the
 tools its own host needs on top of that.
 
