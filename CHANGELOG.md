@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.6](https://github.com/dcc-mcp/dcc-mcp-epic/compare/v0.2.5...v0.2.6) (2027-01-02)
+
+
+### Documentation
+
+* refresh the generated DCC Buddy host matrix pointer ([e22064e](https://github.com/dcc-mcp/dcc-mcp-epic/commit/e22064e5474055e99b22fadeb3f19f8d7edcb2bc))
+* refresh the generated DCC Buddy host matrix pointer ([043b139](https://github.com/dcc-mcp/dcc-mcp-epic/commit/043b139ce17d1fea402121c87d67a939efccf3e6))
+
 ## [0.2.5](https://github.com/dcc-mcp/dcc-mcp-epic/compare/v0.2.4...v0.2.5) (2026-12-13)
 
 
